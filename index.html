@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#140F2B">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="CourseFolle">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<title>CourseFolle</title>
+<link rel="stylesheet" href="noyau.css?v=1">
+<style>
+/* Identité propre au jeu */
+:root{--fond:#140F2B;--carte:#211A42;--trait:#443A78;--encre:#F6F1FF;--doux:#AFA4D8;--accent:#FF7AB8;--surAccent:#2E0619;--voile:color-mix(in srgb,#FF7AB8 14%,#211A42);
+--face:#F3EEFF;--surFace:#1A1238;--dos:#3A2F6B;--titre:"Chalkboard SE","Marker Felt","Avenir Next",sans-serif;--police:"Avenir Next",-apple-system,system-ui,sans-serif;--decor:none;--rayon:18px}
+.doux{color:var(--doux)}.pose{display:flex;flex-direction:column;align-items:center;gap:4px}.pose small{color:var(--doux);font-size:12px;max-width:74px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.j0{--jo:#FFD84D}.j1{--jo:#5BD6FF}.j2{--jo:#7DE38B}.j3{--jo:#FF8E6B}.j4{--jo:#C99BFF}.j5{--jo:#F2F2F2}.defile{font-size:32px;letter-spacing:.1em}.pt{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--jo);margin-right:5px}.use{opacity:.3}.opp{flex-basis:140px}
+.piste{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;width:100%;max-width:560px}.cs{position:relative;min-height:46px;border-radius:10px;background:var(--carte);border:1px solid var(--trait);display:flex;align-items:center;justify-content:center;padding-top:9px}.cs>small{position:absolute;top:1px;left:5px;font-size:11px;color:var(--doux)}.cs.sp{background:#3B2A6E}.cs.dep,.cs.arr{border-color:var(--accent)}
+.gens{display:flex;flex-wrap:wrap;justify-content:center;gap:1px}.co{font-style:normal;width:29px;height:29px;border-radius:50%;background:var(--jo);display:flex;align-items:center;justify-content:center;font-size:17px;line-height:1}.n2 .co,.n3 .co,.n4 .co{width:22px;height:22px;font-size:13px}.co.act{box-shadow:0 0 0 3px var(--encre)}.co.tr{transform:rotate(90deg)}
+.fiches{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:7px;width:100%}.fiche{display:flex;gap:8px;align-items:center;text-align:left;background:var(--carte);border:1px solid var(--trait);border-radius:13px;padding:8px 10px;line-height:1.2;min-height:62px}.fiche .em{font-size:27px}.fiche b{display:block;font-size:15px}.fiche small{font-size:12.5px;color:var(--doux)}.fiche.can{border-color:var(--accent)}.fiche.choisi{background:var(--accent);color:var(--surAccent)}.fiche.choisi small{color:inherit}.fiche.seule{border-color:var(--jo);width:100%;max-width:560px;min-height:0}
+#actions .btn{font-size:15px}#actions .btn.sun{flex-basis:100%}#actions .btn.an{flex:1 1 44px;padding:8px 2px}@media(min-width:700px){.cs{min-height:74px}.co{width:44px;height:44px;font-size:27px}.n2 .co,.n3 .co,.n4 .co{width:34px;height:34px;font-size:20px}}
+</style>
+</head>
+<body>
+<div id="app">
+  <section id="home">
+    <header class="tete"><div class="hero" id="hero"></div><h1>CourseFolle</h1><p class="sub">Un dé, une piste, et des pouvoirs qui ne respectent rien.</p></header>
+    <div class="panel"><h3>Mode de jeu</h3><div class="modes" id="segMode"></div></div>
+    <div class="panel" id="panBots"><h3 id="botsTitle"></h3><div class="seg" id="segBots"></div></div>
+    <div class="panel" id="panLevel"><h3>Niveau des ordinateurs</h3><div class="seg" id="segLevel"></div></div>
+    <div id="options"></div>
+    <div class="panel"><h3><label for="n1">Ton prénom</label></h3><input class="txt" id="n1" maxlength="14" autocomplete="off" placeholder="Joueur 1"></div>
+    <div class="panel" id="onlinePanel" hidden>
+      <h3>Compte pour jouer en ligne</h3>
+      <div id="olLogin"><form id="formLogin">
+        <input class="txt" id="olEmail" type="email" autocomplete="username" autocapitalize="none" placeholder="E-mail du compte" aria-label="E-mail du compte">
+        <input class="txt" id="olPwd" type="password" autocomplete="current-password" placeholder="Mot de passe" aria-label="Mot de passe">
+        <button class="btn sun" id="btnOlLogin" type="submit">Se connecter</button></form></div>
+      <div id="olIn" hidden>
+        <p class="olwho">Connecté : <b id="olWho"></b> <button class="linkbtn" id="btnOlLogout">Se déconnecter</button></p>
+        <h3>Rejoindre une partie</h3>
+        <div class="olrow"><input class="txt" id="olCode" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="Code" aria-label="Code de la partie"><button class="btn ghost" id="btnOlJoin">Rejoindre</button></div>
+        <button class="btn ghost" id="btnOlPlateau">Afficher en plateau (iPad)</button>
+        <p class="olhint">Plateau : l'écran montre la partie du code tapé, sans y jouer.</p>
+        <h3>Parties en cours</h3><div id="olList"></div>
+      </div>
+      <p class="olerr" id="olErr" role="alert" hidden></p>
+    </div>
+    <button class="btn sun" id="btnNew">Nouvelle partie</button>
+    <button class="btn ghost" id="btnResume" hidden>Reprendre la partie</button>
+    <button class="linkbtn" id="btnRules">Règles du jeu</button>
+    <p class="ver" id="ver"></p>
+  </section>
+
+  <section id="game" hidden>
+    <div class="topbar"><div class="round"><b id="titre"></b><small id="sous"></small></div>
+      <button class="iconbtn" id="btnScores" aria-label="Scores">☰</button><button class="iconbtn" id="btnMenu" aria-label="Menu">⋯</button></div>
+    <div id="chrono" hidden><div id="chronoBarre"></div><span id="chronoTxt"></span></div>
+    <div id="scene"><div id="opps"></div><div id="table"></div><div class="msg" id="msg" aria-live="polite"></div><div id="mine"></div></div>
+    <div id="actions"></div>
+  </section>
+</div>
+
+<div id="wait" hidden><div class="veilbox"><h2>Partie <span id="waitCode"></span></h2>
+  <p>Demande à l'autre joueur d'ouvrir CourseFolle, de choisir « En ligne », puis de taper ce code et « Rejoindre ».</p><p class="waitdots">En attente de l'autre joueur…</p>
+  <button class="btn ghost" id="btnWaitCancel">Annuler la partie</button><button class="linkbtn" id="btnWaitHome">Revenir à l'accueil (la partie reste ouverte)</button></div></div>
+<div id="offbar" role="status" hidden>Hors ligne : ton coup partira dès le retour du réseau</div>
+<div id="fin" hidden><div class="dlg" id="finCorps"></div></div>
+<dialog id="dlgRules"><div class="dlg"><h2>Règles</h2><div id="regles"></div><button class="btn sun" data-close>Compris</button></div></dialog>
+<dialog id="dlgScores"><div class="dlg"><h2>Scores</h2><div id="scoresBody"></div><button class="btn sun" data-close>Fermer</button></div></dialog>
+<dialog id="dlgMenu"><div class="dlg"><h2>Menu</h2><button class="btn ghost" id="btnMenuRules">Règles</button><button class="btn ghost" id="btnMasque" hidden></button><button class="btn ghost" id="btnQuit">Quitter vers l'accueil</button><button class="btn sun" data-close>Retour à la partie</button></div></dialog>
+<script>window.APP_VERSION = '1';</script>
+<script src="outils.js?v=1"></script>
+<script src="jeu.js?v=1"></script>
+<script src="vue.js?v=1"></script>
+<script src="en-ligne.js?v=1"></script>
+<script src="noyau.js?v=1"></script>
+</body>
+</html>
