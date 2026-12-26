@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" href="icons/icon-192.png">
 <title>CourseFolle</title>
-<link rel="stylesheet" href="noyau.css?v=1">
+<link rel="stylesheet" href="noyau.css?v=2">
 <style>
 /* Identité propre au jeu */
 :root{--fond:#140F2B;--carte:#211A42;--trait:#443A78;--encre:#F6F1FF;--doux:#AFA4D8;--accent:#FF7AB8;--surAccent:#2E0619;--voile:color-mix(in srgb,#FF7AB8 14%,#211A42);
@@ -25,6 +25,19 @@
 .fiches{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:7px;width:100%}.fiche{display:flex;gap:8px;align-items:center;text-align:left;background:var(--carte);border:1px solid var(--trait);border-radius:13px;padding:8px 10px;line-height:1.2;min-height:62px}.fiche .em{font-size:27px}.fiche b{display:block;font-size:15px}.fiche small{font-size:12.5px;color:var(--doux)}.fiche.can{border-color:var(--accent)}.fiche.choisi{background:var(--accent);color:var(--surAccent)}.fiche.choisi small{color:inherit}.fiche.seule{border-color:var(--jo);width:100%;max-width:560px;min-height:0}
 #actions .btn{font-size:15px}#actions .btn.sun{flex-basis:100%}#actions .btn.an{flex:1 1 44px;padding:8px 2px}@media(min-width:700px){.cs{min-height:74px}.co{width:44px;height:44px;font-size:27px}.n2 .co,.n3 .co,.n4 .co{width:34px;height:34px;font-size:20px}}
 </style>
+<style>*{touch-action:manipulation}</style>
+<script>
+/* Pas de zoom au double appui (iPhone) : le second appui rapproché est annulé puis rejoué en clic. */
+(function(){var t=0,x=0,y=0,sx=0,sy=0,deux=false;
+document.addEventListener('touchstart',function(e){deux=e.touches.length>1;sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
+document.addEventListener('touchend',function(e){var p=e.changedTouches[0],n=Date.now(),c=e.target,
+double=!deux&&n-t<350&&Math.abs(p.clientX-x)<40&&Math.abs(p.clientY-y)<40&&Math.abs(p.clientX-sx)<10&&Math.abs(p.clientY-sy)<10;
+t=n;x=p.clientX;y=p.clientY;
+if(!double||!e.cancelable||!c.closest||c.closest('input,textarea,select,label,a,[disabled],[contenteditable]'))return;
+e.preventDefault();
+c.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window,clientX:p.clientX,clientY:p.clientY}));
+},{passive:false});})();
+</script>
 </head>
 <body>
 <div id="app">
@@ -74,11 +87,11 @@
 <dialog id="dlgRules"><div class="dlg"><h2>Règles</h2><div id="regles"></div><button class="btn sun" data-close>Compris</button></div></dialog>
 <dialog id="dlgScores"><div class="dlg"><h2>Scores</h2><div id="scoresBody"></div><button class="btn sun" data-close>Fermer</button></div></dialog>
 <dialog id="dlgMenu"><div class="dlg"><h2>Menu</h2><button class="btn ghost" id="btnMenuRules">Règles</button><button class="btn ghost" id="btnMasque" hidden></button><button class="btn ghost" id="btnQuit">Quitter vers l'accueil</button><button class="btn sun" data-close>Retour à la partie</button></div></dialog>
-<script>window.APP_VERSION = '1';</script>
-<script src="outils.js?v=1"></script>
-<script src="jeu.js?v=1"></script>
-<script src="vue.js?v=1"></script>
-<script src="en-ligne.js?v=1"></script>
-<script src="noyau.js?v=1"></script>
+<script>window.APP_VERSION = '2';</script>
+<script src="outils.js?v=2"></script>
+<script src="jeu.js?v=2"></script>
+<script src="vue.js?v=2"></script>
+<script src="en-ligne.js?v=2"></script>
+<script src="noyau.js?v=2"></script>
 </body>
 </html>
